@@ -46,7 +46,6 @@
 
         [data-bs-theme="dark"] body { color: #CBD5E1; }
 
-        /* Typography & Utilities */
         h1, h2, h3, h4, h5, h6 { font-weight: 600; letter-spacing: -0.025em; color: var(--text-primary-light); }
         .btn { border-radius: 8px; font-weight: 500; padding: 0.5rem 1rem; transition: all 0.2s; }
         .btn-primary { background-color: var(--brand-color); border-color: var(--brand-color); }
@@ -56,7 +55,6 @@
         
         [data-bs-theme="dark"] .form-control, [data-bs-theme="dark"] .form-select { border-color: #334155; background-color: #1E293B; color: #F1F5F9; }
 
-        /* Loading Screen */
         #loading-screen {
             position: fixed; inset: 0; background: var(--bg-color-light); z-index: 9999;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -64,7 +62,6 @@
         }
         .spinner-brand { color: var(--brand-color); width: 3rem; height: 3rem; }
 
-        /* Sidebar Styling */
         #sidebar {
             width: var(--sidebar-width); height: 100vh; position: fixed; top: 0; left: 0; z-index: 1000;
             transition: transform 0.3s ease; display: flex; flex-direction: column;
@@ -94,7 +91,6 @@
         .sidebar-link.active { background-color: var(--brand-color); color: white !important; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
         .sidebar-link.active i { transform: scale(1.1); }
 
-        /* Main Content & Topbar */
         #main-content { 
             margin-left: var(--sidebar-width); 
             min-height: 100vh; 
@@ -115,7 +111,6 @@
 
         .content-container { padding: 2rem; flex: 1; }
 
-        /* Card Styling */
         .card {
             border: 1px solid var(--border-color-light); border-radius: var(--card-radius); box-shadow: var(--card-shadow);
             margin-bottom: 1.5rem; background-color: #ffffff; overflow: hidden;
@@ -129,11 +124,9 @@
         [data-bs-theme="dark"] .card-header { border-bottom-color: rgba(255,255,255,0.05); }
         .card-body { padding: 1.5rem; }
 
-        /* Chart Wrappers */
         .chart-wrapper-lg { position: relative; height: 300px; width: 100%; }
         .chart-wrapper-md { position: relative; height: 250px; width: 100%; }
 
-        /* Summary Cards */
         .summary-card { padding: 1.5rem; border-radius: var(--card-radius); color: white; position: relative; overflow: hidden; border: none; }
         .summary-card h3 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0; position: relative; z-index: 2; letter-spacing: -0.05em; color: white; }
         .summary-card p { margin-bottom: 0.5rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; position: relative; z-index: 2; text-transform: uppercase; letter-spacing: 0.05em; }
@@ -148,7 +141,6 @@
         .bg-gradient-purple  { background: linear-gradient(135deg, #7C3AED, #A78BFA); }
         .bg-gradient-dark    { background: linear-gradient(135deg, #334155, #64748B); }
 
-        /* Tables */
         .table { margin-bottom: 0; }
         .table th { font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; color: #64748B; padding: 1rem; border-bottom-width: 2px; }
         [data-bs-theme="dark"] .table th { color: #94A3B8; border-color: #334155; }
@@ -157,7 +149,6 @@
         .table-hover tbody tr:hover { background-color: rgba(79, 70, 229, 0.03); }
         [data-bs-theme="dark"] .table-hover tbody tr:hover { background-color: rgba(255,255,255,0.02); }
 
-        /* Badges */
         .badge-status { padding: 0.5em 0.8em; font-weight: 600; border-radius: 6px; font-size: 0.75rem; letter-spacing: 0.02em; }
         .bg-success-subtle { background-color: #D1FAE5 !important; color: #065F46 !important; }
         .bg-warning-subtle { background-color: #FEF3C7 !important; color: #92400E !important; }
@@ -167,14 +158,12 @@
         [data-bs-theme="dark"] .bg-warning-subtle { background-color: rgba(245, 158, 11, 0.2) !important; color: #FBBF24 !important; }
         [data-bs-theme="dark"] .bg-danger-subtle { background-color: rgba(239, 68, 68, 0.2) !important; color: #F87171 !important; }
 
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
         [data-bs-theme="dark"] ::-webkit-scrollbar-thumb { background: #475569; }
 
-        /* Responsive Utilities */
         @media (max-width: 992px) {
             #sidebar { transform: translateX(-100%); }
             #sidebar.show { transform: translateX(0); }
@@ -184,15 +173,12 @@
             .sidebar-overlay.show { display: block; opacity: 1; }
         }
 
-        /* Animations */
         .page-section { display: none; animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
         .page-section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Note: Removing the 'display: none' from .admin-only cards allows them to be seen */
         body.view-only .admin-only { display: none !important; }
 
-        /* Report Specific Styles */
         #report-container {
             background-color: white;
             color: black;
@@ -203,7 +189,6 @@
 </head>
 <body>
 
-    <!-- Loading Screen -->
     <div id="loading-screen">
         <div class="spinner-border spinner-brand mb-3" role="status">
             <span class="visually-hidden">Loading...</span>
@@ -212,10 +197,8 @@
         <p class="text-muted">Connecting to secure cloud database...</p>
     </div>
 
-    <!-- Sidebar Overlay for Mobile -->
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    <!-- Sidebar -->
     <aside id="sidebar">
         <div class="sidebar-brand">
             <i class="bi bi-heart-pulse-fill me-2 fs-4"></i> Med 2028
@@ -232,9 +215,7 @@
         </div>
     </aside>
 
-    <!-- Main Content Wrapper -->
     <div id="main-content">
-        <!-- Top Navbar -->
         <nav id="topbar">
             <div class="d-flex align-items-center">
                 <button class="btn btn-link d-lg-none me-2 text-body p-0" id="sidebarToggle">
@@ -256,7 +237,6 @@
 
             <section id="page-dashboard" class="page-section active">
                 
-                <!-- Google Drive Link Card - Removed "admin-only" class so it persists in View Mode -->
                 <div class="card mb-4 bg-gradient-primary text-white border-0 shadow-sm">
                     <div class="card-body d-flex flex-column flex-md-row justify-content-between align-items-md-center p-4">
                         <div>
@@ -478,7 +458,6 @@
             </section>
 
             <section id="page-collections" class="page-section">
-                
                 <ul class="nav nav-pills mb-4 gap-2" id="collectionTabs" role="tablist">
                     <li class="nav-item" role="presentation">
                         <button class="nav-link custom-tab active" data-bs-toggle="tab" data-bs-target="#col-records" type="button" role="tab">Detailed Records</button>
@@ -489,7 +468,6 @@
                 </ul>
 
                 <div class="tab-content" id="collectionTabsContent">
-                    
                     <div class="tab-pane fade show active" id="col-records" role="tabpanel">
                         <div class="card border-0 shadow-sm">
                             <div class="card-header d-flex justify-content-between align-items-center py-3 bg-transparent">
@@ -550,13 +528,9 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="tab-pane fade" id="col-summary" role="tabpanel">
-                        <div id="collections-summary-container">
-                            <!-- Populated by JS -->
-                        </div>
+                        <div id="collections-summary-container"></div>
                     </div>
-
                 </div>
             </section>
 
@@ -625,10 +599,7 @@
                         <div class="card border-0 shadow-sm">
                             <div class="card-body p-4">
                                 <h5 class="mb-3 fw-bold">Generate Report</h5>
-                                
-                                <!-- Updated flexbox layout for better wrapping behavior on small screens -->
                                 <div class="d-flex flex-column flex-md-row gap-3">
-                                    <!-- Left Group: Selection -->
                                     <div class="d-flex flex-wrap align-items-center gap-2">
                                         <select id="report-type" class="form-select w-auto shadow-sm">
                                             <option value="financial_summary">Financial Summary</option>
@@ -640,24 +611,19 @@
                                             <option value="expense_report">Expense Report</option>
                                         </select>
                                         <select id="report-student-select" class="form-select w-auto d-none shadow-sm"></select>
-                                        
                                         <button class="btn btn-primary shadow-sm" onclick="generateReport()">Generate UI</button>
                                     </div>
-                                    
-                                    <!-- Right Group: Actions (Pushed to the right using ms-md-auto on desktop) -->
                                     <div class="d-flex flex-wrap align-items-center gap-2 ms-md-auto">
                                         <button class="btn btn-danger shadow-sm" onclick="exportPDF()"><i class="bi bi-file-earmark-pdf me-1"></i> Export PDF</button>
                                         <button class="btn btn-light border shadow-sm text-dark" onclick="window.print()"><i class="bi bi-printer me-1"></i> Print</button>
                                         <button class="btn btn-success shadow-sm" onclick="exportCSV()"><i class="bi bi-filetype-csv me-1"></i> CSV</button>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
                     </div>
                     <div class="col-12">
                         <div class="card border-0 shadow-sm" style="overflow-x: auto;">
-                            <!-- Removed padding to ensure PDF capture bounds are perfect -->
                             <div class="card-body p-2 p-md-5" id="report-container">
                                 <div class="text-center text-muted py-5">
                                     <i class="bi bi-file-earmark-bar-graph display-1 opacity-25 mb-3"></i>
@@ -758,9 +724,9 @@
         </div>
     </div>
 
-    <!-- Penalty Modal -->
+    <!-- Penalty Modal (Updated for multiple entries & responsive layout) -->
     <div class="modal fade" id="penaltyModal" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
                 <form id="form-penalty">
                     <div class="modal-header border-bottom-0 pb-0 px-4 pt-4">
@@ -779,32 +745,34 @@
                                 <select class="form-select" id="penalty-student" required></select>
                             </div>
                         </div>
-                        <div class="row g-3 mb-3">
-                            <div class="col-md-6">
-                                <label class="form-label text-muted small fw-bold">Subject</label>
-                                <select class="form-select dynamic-opts" id="penalty-subject" data-list="subjects" required></select>
+
+                        <!-- Dynamic Rows Section -->
+                        <div class="p-3 bg-light rounded-3 mb-3 border">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="fw-bold mb-0 text-primary"><i class="bi bi-list-check me-2"></i>Penalty Items</h6>
+                                <div class="text-muted" id="penalty-rate-hint" style="font-size: 0.75rem;"></div>
                             </div>
-                            <div class="col-md-6">
-                                <label class="form-label text-muted small fw-bold">Exam Type</label>
-                                <select class="form-select dynamic-opts" id="penalty-exam" data-list="examTypes" required></select>
+                            
+                            <div id="penalty-rows-container">
+                                <!-- Dynamic rows are injected here by JS -->
                             </div>
+                            
+                            <button type="button" class="btn btn-sm btn-outline-primary mt-2" id="btn-add-penalty-row">
+                                <i class="bi bi-plus-lg me-1"></i> Add Another Subject/Exam
+                            </button>
                         </div>
-                        <div class="row g-3 mb-3">
+
+                        <!-- Payment & Finalize Section -->
+                        <div class="row g-3 mb-3 border-top pt-3">
                             <div class="col-md-4">
-                                <label class="form-label text-muted small fw-bold">Qs Missed</label>
-                                <input type="number" class="form-control" id="penalty-qs" min="1" required>
+                                <label class="form-label text-muted small fw-bold">Total Penalty (₱)</label>
+                                <input type="number" class="form-control bg-light text-danger fw-bold" id="penalty-total-amount" readonly>
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label text-muted small fw-bold">Penalty (₱)</label>
-                                <input type="number" class="form-control bg-light" id="penalty-amount" readonly>
-                                <div class="form-text mt-1" id="penalty-rate-hint" style="font-size: 0.7rem;"></div>
+                                <label class="form-label text-muted small fw-bold">Total Paid (₱)</label>
+                                <input type="number" class="form-control border-success text-success fw-bold" id="penalty-total-paid" min="0" step="0.01" value="0" required>
+                                <div class="form-text mt-1 text-muted" style="font-size: 0.65rem;">Payment distributed automatically</div>
                             </div>
-                            <div class="col-md-4">
-                                <label class="form-label text-muted small fw-bold">Paid (₱)</label>
-                                <input type="number" class="form-control border-success" id="penalty-paid" min="0" step="0.01" value="0" required>
-                            </div>
-                        </div>
-                        <div class="row g-3 mb-3">
                             <div class="col-md-4">
                                 <label class="form-label text-muted small fw-bold">Payment Mode</label>
                                 <select class="form-select" id="penalty-mode" required>
@@ -814,7 +782,9 @@
                                     <option value="Bank Transfer">Bank Transfer</option>
                                 </select>
                             </div>
-                            <div class="col-md-8">
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-12">
                                 <label class="form-label text-muted small fw-bold">Receipt Link (G-Drive / URL)</label>
                                 <input type="url" class="form-control" id="penalty-receipt" placeholder="https://...">
                             </div>
@@ -826,14 +796,13 @@
                     </div>
                     <div class="modal-footer border-top-0 px-4 pb-4">
                         <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-primary px-4">Save Record</button>
+                        <button type="submit" class="btn btn-primary px-4">Save Record(s)</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- Collection Modal -->
     <div class="modal fade" id="collectionModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
@@ -859,7 +828,6 @@
                             <select class="form-select dynamic-opts" id="collection-purpose" data-list="collectionPurposes" required></select>
                         </div>
                         
-                        <!-- Dynamic Scrubs Fields -->
                         <div id="scrubs-fields" class="mb-3 p-3 bg-primary bg-opacity-10 rounded-3 border border-primary border-opacity-25 d-none">
                             <h6 class="text-primary fw-bold mb-3"><i class="bi bi-scissors me-2"></i>Scrubs Order Details</h6>
                             <div class="row g-2 mb-2">
@@ -1107,7 +1075,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- html2pdf Library for clean PDF Exports -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     
     <script type="module">
@@ -1206,7 +1173,6 @@
             catch(e) { console.error(e); window.showToast('Error deleting', 'danger'); }
         }
 
-        // Export bulk charge to window so HTML button can trigger it
         window.processBulkCharge = async function(purpose, date, amount) {
             try {
                 const batch = writeBatch(db);
@@ -1222,6 +1188,19 @@
                 window.showToast(`Successfully generated ${window.appData.students.length} records for ${purpose}!`);
                 return true;
             } catch(e) { console.error(e); window.showToast('Error creating bulk records', 'danger'); return false; }
+        }
+
+        window.saveBulkPenalties = async function(penaltiesData) {
+            try {
+                const batch = writeBatch(db);
+                penaltiesData.forEach(p => {
+                    const ref = window.docRef('penalties', p.id);
+                    batch.set(ref, p);
+                });
+                await batch.commit();
+                window.showToast(`Successfully recorded ${penaltiesData.length} penalty item(s)!`);
+                return true;
+            } catch(e) { console.error(e); window.showToast('Error saving bulk penalties', 'danger'); return false; }
         }
 
     </script>
@@ -1358,6 +1337,73 @@
             }
         }
 
+        window.addPenaltyRow = function(data = null) {
+            const container = getEl('penalty-rows-container');
+            const row = document.createElement('div');
+            row.className = 'row g-2 mb-3 pb-3 border-bottom penalty-entry-row align-items-end';
+            
+            const subjects = window.appData.settings.subjects || [];
+            const examTypes = window.appData.settings.examTypes || [];
+            
+            const subjOpts = `<option value="">Select...</option>` + subjects.map(s => `<option value="${s}" ${data && data.subject === s ? 'selected' : ''}>${s}</option>`).join('');
+            const examOpts = `<option value="">Select...</option>` + examTypes.map(e => `<option value="${e}" ${data && data.examType === e ? 'selected' : ''}>${e}</option>`).join('');
+            
+            row.innerHTML = `
+                <div class="col-6 col-lg-3">
+                    <label class="form-label text-muted small fw-bold mb-1 text-nowrap" style="font-size: 0.75rem;">Subject</label>
+                    <select class="form-select form-select-sm row-subject" required>${subjOpts}</select>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <label class="form-label text-muted small fw-bold mb-1 text-nowrap" style="font-size: 0.75rem;">Exam Type</label>
+                    <select class="form-select form-select-sm row-exam" required>${examOpts}</select>
+                </div>
+                <div class="col-4 col-lg-2 mt-2 mt-lg-0">
+                    <label class="form-label text-muted small fw-bold mb-1 text-nowrap" style="font-size: 0.75rem;">Exam No.</label>
+                    <input type="text" class="form-control form-control-sm row-exam-no" placeholder="(Opt)" value="${data?.examNo || ''}">
+                </div>
+                <div class="col-3 col-lg-2 mt-2 mt-lg-0">
+                    <label class="form-label text-muted small fw-bold mb-1 text-nowrap" style="font-size: 0.75rem;">Missed</label>
+                    <input type="number" class="form-control form-control-sm row-qs" min="1" value="${data ? data.qsMissed : ''}" required>
+                </div>
+                <div class="col-3 col-lg-2 mt-2 mt-lg-0">
+                    <label class="form-label text-muted small fw-bold mb-1 text-nowrap" style="font-size: 0.75rem;">Penalty (₱)</label>
+                    <input type="number" class="form-control form-control-sm bg-light row-amt text-danger fw-bold px-1" value="${data ? data.penaltyAmount : ''}" readonly>
+                </div>
+                <div class="col-2 col-lg-1 text-end pb-1 mt-2 mt-lg-0">
+                    <button type="button" class="btn btn-sm btn-outline-danger btn-remove-row w-100 p-1" tabindex="-1" title="Remove Entry"><i class="bi bi-trash"></i></button>
+                </div>
+            `;
+            
+            const qsInput = row.querySelector('.row-qs');
+            const amtInput = row.querySelector('.row-amt');
+            const rate = window.appData.settings?.penaltyAmount || 20;
+            
+            qsInput.addEventListener('input', function() {
+                const qs = parseInt(this.value) || 0;
+                amtInput.value = qs * rate;
+                window.updatePenaltyTotals();
+            });
+            
+            row.querySelector('.btn-remove-row').addEventListener('click', function() {
+                if(document.querySelectorAll('.penalty-entry-row').length > 1) {
+                    row.remove();
+                    window.updatePenaltyTotals();
+                } else {
+                    window.showToast("You must have at least one penalty item.", "warning");
+                }
+            });
+            
+            container.appendChild(row);
+        }
+
+        window.updatePenaltyTotals = function() {
+            let total = 0;
+            document.querySelectorAll('.row-amt').forEach(input => {
+                total += parseFloat(input.value) || 0;
+            });
+            getEl('penalty-total-amount').value = total;
+        }
+
         window.openModal = function(modalId, item = null) {
             const modal = new bootstrap.Modal(getEl(modalId));
             const formId = `form-${modalId.replace('Modal', '')}`;
@@ -1367,17 +1413,25 @@
                 getEl(`${modalId.replace('Modal', '')}-date`).value = getToday();
                 if(getEl('scrubs-fields')) getEl('scrubs-fields').classList.add('d-none');
             }
-            if (modalId === 'penaltyModal') getEl('penalty-rate-hint').innerText = `Rate: ₱${window.appData.settings.penaltyAmount} / Question`;
 
             if (item) {
                 if(modalId === 'studentModal') {
                     getEl('student-id').value = item.id; getEl('student-name').value = item.name;
                 } else if (modalId === 'penaltyModal') {
-                    getEl('penalty-id').value = item.id; getEl('penalty-date').value = item.date;
-                    getEl('penalty-student').value = item.studentId; getEl('penalty-subject').value = item.subject;
-                    getEl('penalty-exam').value = item.examType; getEl('penalty-qs').value = item.qsMissed;
-                    getEl('penalty-amount').value = item.penaltyAmount; getEl('penalty-paid').value = item.amountPaid;
-                    getEl('penalty-mode').value = item.paymentMode || 'N/A'; getEl('penalty-receipt').value = item.receiptLink || '';
+                    getEl('penalty-rate-hint').innerText = `Rate: ₱${window.appData.settings.penaltyAmount} / Question`;
+                    getEl('penalty-id').value = item.id; 
+                    getEl('penalty-date').value = item.date;
+                    getEl('penalty-student').value = item.studentId; 
+                    
+                    getEl('penalty-rows-container').innerHTML = '';
+                    window.addPenaltyRow(item);
+                    getEl('btn-add-penalty-row').classList.add('d-none'); // Hide add button in edit mode
+                    getEl('penalty-rows-container').querySelector('.btn-remove-row').classList.add('d-none'); // Hide trash in edit mode
+                    
+                    getEl('penalty-total-amount').value = item.penaltyAmount; 
+                    getEl('penalty-total-paid').value = item.amountPaid;
+                    getEl('penalty-mode').value = item.paymentMode || 'N/A'; 
+                    getEl('penalty-receipt').value = item.receiptLink || '';
                     getEl('penalty-remarks').value = item.remarks;
                 } else if (modalId === 'collectionModal') {
                     getEl('collection-id').value = item.id; getEl('collection-date').value = item.date;
@@ -1405,6 +1459,15 @@
                 }
             } else {
                 ['student-id', 'penalty-id', 'collection-id', 'income-id', 'expense-id'].forEach(id => { if(getEl(id)) getEl(id).value = ''; });
+                
+                if (modalId === 'penaltyModal') {
+                    getEl('penalty-rate-hint').innerText = `Rate: ₱${window.appData.settings.penaltyAmount} / Question`;
+                    getEl('penalty-rows-container').innerHTML = '';
+                    getEl('btn-add-penalty-row').classList.remove('d-none');
+                    window.addPenaltyRow(); // Setup an initial empty row
+                    window.updatePenaltyTotals();
+                    getEl('penalty-total-paid').value = 0;
+                }
             }
             modal.show();
         }
@@ -1645,7 +1708,7 @@
                     <tr>
                         <td class="text-muted small ps-4">${formatDate(p.date)}</td>
                         <td class="fw-medium text-secondary-emphasis">${p.sName}</td>
-                        <td>${p.subject} <br><span class="badge bg-light text-dark border mt-1 fw-normal">${p.examType}</span></td>
+                        <td>${p.subject} <br><span class="badge bg-light text-dark border mt-1 fw-normal">${p.examType} ${p.examNo ? '#' + p.examNo : ''}</span></td>
                         <td class="text-center fw-bold">${p.qsMissed}</td>
                         <td class="text-end">${formatMoney(p.penaltyAmount)}</td>
                         <td class="text-end text-success fw-medium">${formatMoney(p.amountPaid)}</td>
@@ -1879,7 +1942,10 @@
                 html += `<h6 class="fw-bold mb-2">Penalty Breakdown</h6><table class="table table-sm table-bordered"><thead class="table-light"><tr class="small text-muted text-uppercase"><th>Date</th><th>Subject</th><th class="text-end">Amount</th><th class="text-end">Paid</th><th class="text-end">Bal</th></tr></thead><tbody>`;
                 let penData = window.appData.penalties.filter(p=>p.studentId === sId);
                 if(penData.length) {
-                    penData.forEach(p => { html += `<tr><td class="small">${formatDate(p.date)}</td><td class="small">${p.subject}</td><td class="text-end small">${formatMoney(p.penaltyAmount)}</td><td class="text-end small">${formatMoney(p.amountPaid)}</td><td class="text-danger text-end fw-bold small">${formatMoney(p.penaltyAmount-p.amountPaid)}</td></tr>` });
+                    penData.forEach(p => { 
+                        let subjStr = p.subject + ` (${p.examType}` + (p.examNo ? ` #${p.examNo}` : ``) + `)`;
+                        html += `<tr><td class="small">${formatDate(p.date)}</td><td class="small">${subjStr}</td><td class="text-end small">${formatMoney(p.penaltyAmount)}</td><td class="text-end small">${formatMoney(p.amountPaid)}</td><td class="text-danger text-end fw-bold small">${formatMoney(p.penaltyAmount-p.amountPaid)}</td></tr>` 
+                    });
                 } else { html += `<tr><td colspan="5" class="text-center text-muted small py-2">No penalty records</td></tr>`; }
                 html += `</tbody></table>`;
 
@@ -1914,8 +1980,8 @@
                 let title = type.replace('_',' ').toUpperCase();
                 
                 if(type==='penalty_report') { 
-                    headers = ['Date','Student','Detail','Amount','Paid','Balance']; 
-                    data = window.appData.penalties.map(p=>[formatDate(p.date), window.appData.students.find(s=>s.id===p.studentId)?.name, p.subject, formatMoney(p.penaltyAmount), formatMoney(p.amountPaid), formatMoney(p.penaltyAmount-p.amountPaid)]); 
+                    headers = ['Date','Student','Subject/Exam','Amount','Paid','Balance']; 
+                    data = window.appData.penalties.map(p=>[formatDate(p.date), window.appData.students.find(s=>s.id===p.studentId)?.name, p.subject + ` (${p.examType}` + (p.examNo ? ` #${p.examNo}` : ``) + `)`, formatMoney(p.penaltyAmount), formatMoney(p.amountPaid), formatMoney(p.penaltyAmount-p.amountPaid)]); 
                 } else if(type==='collection_report') { 
                     headers = ['Date','Student','Detail','Scrubs Info','Amount','Paid','Balance']; 
                     data = window.appData.collections.map(c=>[formatDate(c.date), window.appData.students.find(s=>s.id===c.studentId)?.name, c.purpose, c.purpose.toLowerCase().includes('scrub')?`Q:${c.scrubsQty||1} T:${c.scrubsTopSize} P:${c.scrubsPantsSize} N:${c.scrubsName||'-'}`:'-', formatMoney(c.amountDue), formatMoney(c.amountPaid), formatMoney(c.amountDue-c.amountPaid)]); 
@@ -1942,7 +2008,6 @@
             const element = document.getElementById('report-container');
             const type = getEl('report-type').value;
             
-            // If the default "Ready to Generate" message is showing, warn the user.
             if(element.innerHTML.includes('Ready to generate')) {
                 return window.showToast('Please Generate the UI report first before exporting to PDF.', 'warning');
             }
@@ -1988,7 +2053,12 @@
                 let data = [];
                 if(type==='penalty_report') {
                     csv += "Date,Student,Subject,Penalty,Paid,Balance\n";
-                    data = window.appData.penalties.map(p=>[p.date, `"${window.appData.students.find(s=>s.id===p.studentId)?.name}"`, p.subject, p.penaltyAmount, p.amountPaid, p.penaltyAmount-p.amountPaid]);
+                    data = window.appData.penalties.map(p=>[
+                        p.date, 
+                        `"${window.appData.students.find(s=>s.id===p.studentId)?.name}"`, 
+                        `"${p.subject} (${p.examType}${p.examNo ? ' #' + p.examNo : ''})"`, 
+                        p.penaltyAmount, p.amountPaid, p.penaltyAmount-p.amountPaid
+                    ]);
                 } else if(type==='collection_report') {
                     csv += "Date,Student,Purpose,Scrubs Info,Due,Paid,Balance\n";
                     data = window.appData.collections.map(c=>[c.date, `"${window.appData.students.find(s=>s.id===c.studentId)?.name}"`, c.purpose, c.purpose.toLowerCase().includes('scrub')?`"Q:${c.scrubsQty||1} T:${c.scrubsTopSize} P:${c.scrubsPantsSize} N:${c.scrubsName||'-'}"`:'"-"', c.amountDue, c.amountPaid, c.amountDue-c.amountPaid]);
@@ -2045,11 +2115,8 @@
             getEl('filter-collections-purpose').addEventListener('change', renderCollections);
             getEl('filter-collections-status').addEventListener('change', renderCollections);
             getEl('sort-collections').addEventListener('change', renderCollections);
-
-            getEl('penalty-qs').addEventListener('input', function() {
-                const qs = parseInt(this.value) || 0;
-                getEl('penalty-amount').value = qs * (window.appData.settings?.penaltyAmount || 20);
-            });
+            
+            getEl('btn-add-penalty-row').addEventListener('click', () => { window.addPenaltyRow(); });
 
             getEl('collection-purpose').addEventListener('change', function() {
                 if(this.value.toLowerCase().includes('scrub')) getEl('scrubs-fields').classList.remove('d-none');
@@ -2068,14 +2135,8 @@
                 }
             };
 
+            // Setup generic mapped handlers (Penalty handled via custom multiple row script below)
             modalFormHandler('form-student', 'studentModal', 'students', (id) => ({ id, name: getEl('student-name').value }));
-            modalFormHandler('form-penalty', 'penaltyModal', 'penalties', (id) => ({
-                id, date: getEl('penalty-date').value, studentId: getEl('penalty-student').value,
-                subject: getEl('penalty-subject').value, examType: getEl('penalty-exam').value,
-                qsMissed: parseInt(getEl('penalty-qs').value), penaltyAmount: parseFloat(getEl('penalty-amount').value),
-                amountPaid: parseFloat(getEl('penalty-paid').value), paymentMode: getEl('penalty-mode').value,
-                receiptLink: getEl('penalty-receipt').value, remarks: getEl('penalty-remarks').value
-            }));
             modalFormHandler('form-collection', 'collectionModal', 'collections', (id) => {
                 const data = {
                     id, date: getEl('collection-date').value, studentId: getEl('collection-student').value,
@@ -2095,7 +2156,7 @@
                 id, date: getEl('income-date').value, source: getEl('income-source').value,
                 desc: getEl('income-desc').value, amount: parseFloat(getEl('income-amount').value),
                 paymentMode: getEl('income-mode').value, receivedBy: getEl('income-receiver').value,
-                receiptLink: getEl('income-ref').value, refNo: getEl('income-ref').value // Keep refNo for backwards compat
+                receiptLink: getEl('income-ref').value, refNo: getEl('income-ref').value
             }));
             modalFormHandler('form-expense', 'expenseModal', 'expenses', (id) => ({
                 id, date: getEl('expense-date').value, category: getEl('expense-category').value,
@@ -2103,6 +2164,65 @@
                 paymentMode: getEl('expense-mode').value, paidBy: getEl('expense-payer').value,
                 receiptLink: getEl('expense-receipt').value, receipt: getEl('expense-receipt').value
             }));
+
+            // Custom Submission Handler for Multiple Row Penalties
+            const formPenalty = getEl('form-penalty');
+            if(formPenalty) {
+                formPenalty.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const id = getEl('penalty-id').value;
+                    const date = getEl('penalty-date').value;
+                    const studentId = getEl('penalty-student').value;
+                    const paymentMode = getEl('penalty-mode').value;
+                    const receiptLink = getEl('penalty-receipt').value;
+                    const remarks = getEl('penalty-remarks').value;
+                    let totalPaid = parseFloat(getEl('penalty-total-paid').value) || 0;
+                    
+                    if (id) {
+                        // EDIT MODE (updates a single pre-existing penalty)
+                        const row = document.querySelector('.penalty-entry-row');
+                        const data = {
+                            id, date, studentId, 
+                            subject: row.querySelector('.row-subject').value,
+                            examType: row.querySelector('.row-exam').value,
+                            examNo: row.querySelector('.row-exam-no').value, // Saved Exam No.
+                            qsMissed: parseInt(row.querySelector('.row-qs').value),
+                            penaltyAmount: parseFloat(row.querySelector('.row-amt').value),
+                            amountPaid: totalPaid, paymentMode, receiptLink, remarks
+                        };
+                        await window.saveDataDoc('penalties', id, data);
+                        bootstrap.Modal.getInstance(getEl('penaltyModal')).hide();
+                    } else {
+                        // ADD MODE (distribute total payment accurately across newly generated rows)
+                        const rows = document.querySelectorAll('.penalty-entry-row');
+                        const penaltiesData = [];
+                        let remainingPaid = totalPaid;
+                        
+                        rows.forEach(row => {
+                            const penaltyAmount = parseFloat(row.querySelector('.row-amt').value);
+                            let amountPaidForThisRow = 0;
+                            
+                            if (remainingPaid > 0) {
+                                amountPaidForThisRow = Math.min(penaltyAmount, remainingPaid);
+                                remainingPaid -= amountPaidForThisRow;
+                            }
+                            
+                            penaltiesData.push({
+                                id: generateId(), date, studentId, 
+                                subject: row.querySelector('.row-subject').value,
+                                examType: row.querySelector('.row-exam').value,
+                                examNo: row.querySelector('.row-exam-no').value, // Saved Exam No.
+                                qsMissed: parseInt(row.querySelector('.row-qs').value),
+                                penaltyAmount, amountPaid: amountPaidForThisRow, paymentMode, receiptLink, remarks
+                            });
+                        });
+                        
+                        const success = await window.saveBulkPenalties(penaltiesData);
+                        if(success) bootstrap.Modal.getInstance(getEl('penaltyModal')).hide();
+                    }
+                });
+            }
 
             const formBulk = getEl('form-bulk-collection');
             if(formBulk) {
