@@ -46,7 +46,6 @@
 
         [data-bs-theme="dark"] body { color: #CBD5E1; }
 
-        /* Typography & Utilities */
         h1, h2, h3, h4, h5, h6 { font-weight: 600; letter-spacing: -0.025em; color: var(--text-primary-light); }
         .btn { border-radius: 8px; font-weight: 500; padding: 0.5rem 1rem; transition: all 0.2s; }
         .btn-primary { background-color: var(--brand-color); border-color: var(--brand-color); }
@@ -56,7 +55,6 @@
         
         [data-bs-theme="dark"] .form-control, [data-bs-theme="dark"] .form-select { border-color: #334155; background-color: #1E293B; color: #F1F5F9; }
 
-        /* Loading Screen */
         #loading-screen {
             position: fixed; inset: 0; background: var(--bg-color-light); z-index: 9999;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -64,7 +62,6 @@
         }
         .spinner-brand { color: var(--brand-color); width: 3rem; height: 3rem; }
 
-        /* Sidebar Styling */
         #sidebar {
             width: var(--sidebar-width); height: 100vh; position: fixed; top: 0; left: 0; z-index: 1000;
             transition: transform 0.3s ease; display: flex; flex-direction: column;
@@ -94,7 +91,6 @@
         .sidebar-link.active { background-color: var(--brand-color); color: white !important; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
         .sidebar-link.active i { transform: scale(1.1); }
 
-        /* Main Content & Topbar */
         #main-content { 
             margin-left: var(--sidebar-width); 
             min-height: 100vh; 
@@ -115,7 +111,6 @@
 
         .content-container { padding: 2rem; flex: 1; }
 
-        /* Card Styling */
         .card {
             border: 1px solid var(--border-color-light); border-radius: var(--card-radius); box-shadow: var(--card-shadow);
             margin-bottom: 1.5rem; background-color: #ffffff; overflow: hidden;
@@ -129,11 +124,9 @@
         [data-bs-theme="dark"] .card-header { border-bottom-color: rgba(255,255,255,0.05); }
         .card-body { padding: 1.5rem; }
 
-        /* Chart Wrappers */
         .chart-wrapper-lg { position: relative; height: 300px; width: 100%; }
         .chart-wrapper-md { position: relative; height: 250px; width: 100%; }
 
-        /* Summary Cards */
         .summary-card { padding: 1.5rem; border-radius: var(--card-radius); color: white; position: relative; overflow: hidden; border: none; }
         .summary-card h3 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0; position: relative; z-index: 2; letter-spacing: -0.05em; color: white; }
         .summary-card p { margin-bottom: 0.5rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; position: relative; z-index: 2; text-transform: uppercase; letter-spacing: 0.05em; }
@@ -148,7 +141,6 @@
         .bg-gradient-purple  { background: linear-gradient(135deg, #7C3AED, #A78BFA); }
         .bg-gradient-dark    { background: linear-gradient(135deg, #334155, #64748B); }
 
-        /* Tables */
         .table { margin-bottom: 0; }
         .table th { font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; color: #64748B; padding: 1rem; border-bottom-width: 2px; }
         [data-bs-theme="dark"] .table th { color: #94A3B8; border-color: #334155; }
@@ -157,7 +149,6 @@
         .table-hover tbody tr:hover { background-color: rgba(79, 70, 229, 0.03); }
         [data-bs-theme="dark"] .table-hover tbody tr:hover { background-color: rgba(255,255,255,0.02); }
 
-        /* Badges */
         .badge-status { padding: 0.5em 0.8em; font-weight: 600; border-radius: 6px; font-size: 0.75rem; letter-spacing: 0.02em; }
         .bg-success-subtle { background-color: #D1FAE5 !important; color: #065F46 !important; }
         .bg-warning-subtle { background-color: #FEF3C7 !important; color: #92400E !important; }
@@ -167,14 +158,12 @@
         [data-bs-theme="dark"] .bg-warning-subtle { background-color: rgba(245, 158, 11, 0.2) !important; color: #FBBF24 !important; }
         [data-bs-theme="dark"] .bg-danger-subtle { background-color: rgba(239, 68, 68, 0.2) !important; color: #F87171 !important; }
 
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
         [data-bs-theme="dark"] ::-webkit-scrollbar-thumb { background: #475569; }
 
-        /* Responsive Utilities */
         @media (max-width: 992px) {
             #sidebar { transform: translateX(-100%); }
             #sidebar.show { transform: translateX(0); }
@@ -184,31 +173,45 @@
             .sidebar-overlay.show { display: block; opacity: 1; }
         }
 
-        /* Animations */
         .page-section { display: none; animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
         .page-section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Note: Removing the 'display: none' from .admin-only cards allows them to be seen */
         body.view-only .admin-only { display: none !important; }
 
-        /* Report & PDF Specific Styles */
         #report-container {
             background-color: white;
             color: black;
         }
         [data-bs-theme="dark"] #report-container { background-color: #ffffff; color: #000000; }
         
-        /* Forces correct scaling, width, and text wrapping during PDF Export */
+        /* Safe styling for the cloned wrapper injected into the DOM before PDF snapshot */
         .pdf-export-mode {
-            width: 1040px !important;
-            max-width: none !important;
-            padding: 30px !important;
-            margin: 0 !important;
             box-sizing: border-box !important;
+            font-family: 'Inter', sans-serif !important;
         }
-        .pdf-export-mode table { width: 100% !important; table-layout: fixed !important; word-wrap: break-word !important; }
-        .pdf-export-mode th, .pdf-export-mode td { white-space: normal !important; overflow-wrap: break-word !important; word-break: break-word !important; padding: 8px !important; font-size: 11px !important; }
+        .pdf-export-mode table { 
+            width: 100% !important; 
+            table-layout: fixed !important; 
+            word-wrap: break-word !important; 
+            border-collapse: collapse !important; 
+            margin-bottom: 20px !important;
+        }
+        .pdf-export-mode th, .pdf-export-mode td { 
+            white-space: normal !important; 
+            overflow-wrap: break-word !important; 
+            word-break: break-word !important; 
+            padding: 10px !important; 
+            font-size: 12px !important; 
+            border: 1px solid #dee2e6 !important; 
+        }
+        .pdf-export-mode th { 
+            background-color: #f8f9fa !important; 
+            font-weight: bold !important; 
+            color: #495057 !important; 
+        }
+        .pdf-export-mode .text-center { text-align: center !important; }
+        .pdf-export-mode .text-end { text-align: right !important; }
         
     </style>
 </head>
@@ -267,6 +270,7 @@
 
             <section id="page-dashboard" class="page-section active">
                 
+                <!-- Google Drive Link Card -->
                 <div class="card mb-4 bg-gradient-primary text-white border-0 shadow-sm">
                     <div class="card-body d-flex flex-column flex-md-row justify-content-between align-items-md-center p-4">
                         <div>
@@ -455,13 +459,11 @@
                                     <input type="text" id="search-penalties" class="form-control border-start-0" placeholder="Search...">
                                 </div>
                             </div>
-                            <!-- Added Student Filter -->
                             <div class="col-md-3">
                                 <select id="filter-penalties-student" class="form-select shadow-sm">
                                     <option value="">All Students</option>
                                 </select>
                             </div>
-                            <!-- Added Subject Filter -->
                             <div class="col-md-3">
                                 <select id="filter-penalties-subject" class="form-select shadow-sm dynamic-opts" data-list="subjects">
                                     <option value="">All Subjects</option>
@@ -500,7 +502,6 @@
             </section>
 
             <section id="page-collections" class="page-section">
-                
                 <ul class="nav nav-pills mb-4 gap-2" id="collectionTabs" role="tablist">
                     <li class="nav-item" role="presentation">
                         <button class="nav-link custom-tab active" data-bs-toggle="tab" data-bs-target="#col-records" type="button" role="tab">Detailed Records</button>
@@ -511,7 +512,6 @@
                 </ul>
 
                 <div class="tab-content" id="collectionTabsContent">
-                    
                     <div class="tab-pane fade show active" id="col-records" role="tabpanel">
                         <div class="card border-0 shadow-sm">
                             <div class="card-header d-flex justify-content-between align-items-center py-3 bg-transparent">
@@ -578,7 +578,6 @@
                             <!-- Populated by JS -->
                         </div>
                     </div>
-
                 </div>
             </section>
 
@@ -647,7 +646,6 @@
                         <div class="card border-0 shadow-sm">
                             <div class="card-body p-4">
                                 <h5 class="mb-3 fw-bold">Generate Report</h5>
-                                
                                 <div class="d-flex flex-column flex-md-row gap-3">
                                     <div class="d-flex flex-wrap align-items-center gap-2">
                                         <select id="report-type" class="form-select w-auto shadow-sm">
@@ -660,17 +658,14 @@
                                             <option value="expense_report">Expense Report</option>
                                         </select>
                                         <select id="report-student-select" class="form-select w-auto d-none shadow-sm"></select>
-                                        
                                         <button class="btn btn-primary shadow-sm" onclick="generateReport()">Generate UI</button>
                                     </div>
-                                    
                                     <div class="d-flex flex-wrap align-items-center gap-2 ms-md-auto">
                                         <button class="btn btn-danger shadow-sm" onclick="exportPDF()"><i class="bi bi-file-earmark-pdf me-1"></i> Export PDF</button>
                                         <button class="btn btn-light border shadow-sm text-dark" onclick="window.print()"><i class="bi bi-printer me-1"></i> Print</button>
                                         <button class="btn btn-success shadow-sm" onclick="exportCSV()"><i class="bi bi-filetype-csv me-1"></i> CSV</button>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
                     </div>
@@ -1131,6 +1126,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- html2pdf Library for clean PDF Exports -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     
     <script type="module">
@@ -1560,7 +1556,6 @@
             if(getEl('collection-student')) getEl('collection-student').innerHTML = studentOpts;
             if(getEl('report-student-select')) getEl('report-student-select').innerHTML = studentOpts;
             
-            // Re-populate filters only if they exist on the DOM
             if(getEl('filter-penalties-student')) getEl('filter-penalties-student').innerHTML = `<option value="">All Students</option>` + studentOpts;
 
             document.querySelectorAll('.dynamic-opts').forEach(select => {
@@ -2099,31 +2094,47 @@
         }
 
         window.exportPDF = function() {
-            const element = document.getElementById('report-container');
+            const originalElement = document.getElementById('report-container');
             const type = getEl('report-type').value;
             
-            // If the default "Ready to Generate" message is showing, warn the user.
-            if(element.innerHTML.includes('Ready to generate')) {
+            if(originalElement.innerHTML.includes('Ready to generate')) {
                 return window.showToast('Please Generate the UI report first before exporting to PDF.', 'warning');
             }
 
+            // Create a perfectly sized clone detached from the viewport to eliminate clipping & left-shifting on tablets
+            const wrapper = document.createElement('div');
+            wrapper.id = 'pdf-temp-wrapper';
+            wrapper.classList.add('pdf-export-mode'); 
+            wrapper.innerHTML = originalElement.innerHTML; 
+            
+            Object.assign(wrapper.style, {
+                position: 'absolute',
+                top: '0',
+                left: '0',
+                width: '1040px',
+                backgroundColor: '#ffffff',
+                color: '#000000',
+                zIndex: '-9999',
+                padding: '40px'
+            });
+            
+            document.body.appendChild(wrapper);
+
+            // Adding scrollX: 0 and scrollY: 0 prevents the left cutoff when exporting from a scrolled window
             const opt = {
                 margin:       [0.3, 0.3, 0.3, 0.3],
                 filename:     `Med2028_${type}_export.pdf`,
                 image:        { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { scale: 2, useCORS: true, windowWidth: 1040 },
+                html2canvas:  { scale: 2, useCORS: true, scrollX: 0, scrollY: 0, windowWidth: 1040 },
                 jsPDF:        { unit: 'in', format: 'a4', orientation: 'landscape' }
             };
 
-            // Force element dimensions to prevent scaling cutoff 
-            element.classList.add('pdf-export-mode');
-
             window.showToast('Generating PDF, please wait...', 'info');
-            html2pdf().set(opt).from(element).save().then(() => {
-                element.classList.remove('pdf-export-mode');
+            html2pdf().set(opt).from(wrapper).save().then(() => {
+                document.body.removeChild(wrapper);
                 window.showToast('PDF Exported Successfully!', 'success');
             }).catch(err => {
-                element.classList.remove('pdf-export-mode');
+                if(document.body.contains(wrapper)) document.body.removeChild(wrapper);
                 console.error("PDF Export Error:", err);
                 window.showToast('Error exporting PDF', 'danger');
             });
@@ -2280,7 +2291,7 @@
                     e.preventDefault();
                     
                     let batchId = getEl('penalty-batch-id').value;
-                    if(!batchId) batchId = generateId(); // Ensure new submissions have a batch ID
+                    if(!batchId) batchId = generateId(); 
                     
                     const date = getEl('penalty-date').value;
                     const studentId = getEl('penalty-student').value;
@@ -2317,7 +2328,6 @@
                         });
                     });
                     
-                    // Identify items in the batch that were deleted during editing
                     const existingIds = window.appData.penalties.filter(p => p.batchId === batchId).map(p => p.id);
                     const deletedIds = existingIds.filter(id => !currentIds.includes(id));
                     
