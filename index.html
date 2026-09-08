@@ -46,6 +46,7 @@
 
         [data-bs-theme="dark"] body { color: #CBD5E1; }
 
+        /* Typography & Utilities */
         h1, h2, h3, h4, h5, h6 { font-weight: 600; letter-spacing: -0.025em; color: var(--text-primary-light); }
         .btn { border-radius: 8px; font-weight: 500; padding: 0.5rem 1rem; transition: all 0.2s; }
         .btn-primary { background-color: var(--brand-color); border-color: var(--brand-color); }
@@ -55,6 +56,7 @@
         
         [data-bs-theme="dark"] .form-control, [data-bs-theme="dark"] .form-select { border-color: #334155; background-color: #1E293B; color: #F1F5F9; }
 
+        /* Loading Screen */
         #loading-screen {
             position: fixed; inset: 0; background: var(--bg-color-light); z-index: 9999;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -62,6 +64,7 @@
         }
         .spinner-brand { color: var(--brand-color); width: 3rem; height: 3rem; }
 
+        /* Sidebar Styling */
         #sidebar {
             width: var(--sidebar-width); height: 100vh; position: fixed; top: 0; left: 0; z-index: 1000;
             transition: transform 0.3s ease; display: flex; flex-direction: column;
@@ -91,6 +94,7 @@
         .sidebar-link.active { background-color: var(--brand-color); color: white !important; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
         .sidebar-link.active i { transform: scale(1.1); }
 
+        /* Main Content & Topbar */
         #main-content { 
             margin-left: var(--sidebar-width); 
             min-height: 100vh; 
@@ -111,6 +115,7 @@
 
         .content-container { padding: 2rem; flex: 1; }
 
+        /* Card Styling */
         .card {
             border: 1px solid var(--border-color-light); border-radius: var(--card-radius); box-shadow: var(--card-shadow);
             margin-bottom: 1.5rem; background-color: #ffffff; overflow: hidden;
@@ -124,9 +129,11 @@
         [data-bs-theme="dark"] .card-header { border-bottom-color: rgba(255,255,255,0.05); }
         .card-body { padding: 1.5rem; }
 
+        /* Chart Wrappers */
         .chart-wrapper-lg { position: relative; height: 300px; width: 100%; }
         .chart-wrapper-md { position: relative; height: 250px; width: 100%; }
 
+        /* Summary Cards */
         .summary-card { padding: 1.5rem; border-radius: var(--card-radius); color: white; position: relative; overflow: hidden; border: none; }
         .summary-card h3 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0; position: relative; z-index: 2; letter-spacing: -0.05em; color: white; }
         .summary-card p { margin-bottom: 0.5rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; position: relative; z-index: 2; text-transform: uppercase; letter-spacing: 0.05em; }
@@ -141,6 +148,7 @@
         .bg-gradient-purple  { background: linear-gradient(135deg, #7C3AED, #A78BFA); }
         .bg-gradient-dark    { background: linear-gradient(135deg, #334155, #64748B); }
 
+        /* Tables */
         .table { margin-bottom: 0; }
         .table th { font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; color: #64748B; padding: 1rem; border-bottom-width: 2px; }
         [data-bs-theme="dark"] .table th { color: #94A3B8; border-color: #334155; }
@@ -149,6 +157,7 @@
         .table-hover tbody tr:hover { background-color: rgba(79, 70, 229, 0.03); }
         [data-bs-theme="dark"] .table-hover tbody tr:hover { background-color: rgba(255,255,255,0.02); }
 
+        /* Badges */
         .badge-status { padding: 0.5em 0.8em; font-weight: 600; border-radius: 6px; font-size: 0.75rem; letter-spacing: 0.02em; }
         .bg-success-subtle { background-color: #D1FAE5 !important; color: #065F46 !important; }
         .bg-warning-subtle { background-color: #FEF3C7 !important; color: #92400E !important; }
@@ -158,12 +167,14 @@
         [data-bs-theme="dark"] .bg-warning-subtle { background-color: rgba(245, 158, 11, 0.2) !important; color: #FBBF24 !important; }
         [data-bs-theme="dark"] .bg-danger-subtle { background-color: rgba(239, 68, 68, 0.2) !important; color: #F87171 !important; }
 
+        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
         [data-bs-theme="dark"] ::-webkit-scrollbar-thumb { background: #475569; }
 
+        /* Responsive Utilities */
         @media (max-width: 992px) {
             #sidebar { transform: translateX(-100%); }
             #sidebar.show { transform: translateX(0); }
@@ -173,22 +184,36 @@
             .sidebar-overlay.show { display: block; opacity: 1; }
         }
 
+        /* Animations */
         .page-section { display: none; animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
         .page-section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 
+        /* Note: Removing the 'display: none' from .admin-only cards allows them to be seen */
         body.view-only .admin-only { display: none !important; }
 
+        /* Report & PDF Specific Styles */
         #report-container {
             background-color: white;
             color: black;
         }
         [data-bs-theme="dark"] #report-container { background-color: #ffffff; color: #000000; }
         
+        /* Forces correct scaling, width, and text wrapping during PDF Export */
+        .pdf-export-mode {
+            padding: 20px !important;
+            width: 100% !important;
+            max-width: none !important;
+        }
+        .pdf-export-mode table { width: 100% !important; table-layout: fixed !important; word-wrap: break-word !important; }
+        .pdf-export-mode th, .pdf-export-mode td { white-space: normal !important; overflow-wrap: break-word !important; word-break: break-word !important; padding: 8px !important; font-size: 10px !important; }
+        .pdf-export-mode tr { page-break-inside: avoid !important; }
+        
     </style>
 </head>
 <body>
 
+    <!-- Loading Screen -->
     <div id="loading-screen">
         <div class="spinner-border spinner-brand mb-3" role="status">
             <span class="visually-hidden">Loading...</span>
@@ -197,8 +222,10 @@
         <p class="text-muted">Connecting to secure cloud database...</p>
     </div>
 
+    <!-- Sidebar Overlay for Mobile -->
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
+    <!-- Sidebar -->
     <aside id="sidebar">
         <div class="sidebar-brand">
             <i class="bi bi-heart-pulse-fill me-2 fs-4"></i> Med 2028
@@ -215,7 +242,9 @@
         </div>
     </aside>
 
+    <!-- Main Content Wrapper -->
     <div id="main-content">
+        <!-- Top Navbar -->
         <nav id="topbar">
             <div class="d-flex align-items-center">
                 <button class="btn btn-link d-lg-none me-2 text-body p-0" id="sidebarToggle">
@@ -425,14 +454,15 @@
                                     <input type="text" id="search-penalties" class="form-control border-start-0" placeholder="Search...">
                                 </div>
                             </div>
+                            <!-- Added Student Filter -->
                             <div class="col-md-3">
                                 <select id="filter-penalties-student" class="form-select shadow-sm">
                                     <option value="">All Students</option>
-                                    <!-- Dynamic options populated in JS -->
                                 </select>
                             </div>
+                            <!-- Added Subject Filter -->
                             <div class="col-md-3">
-                                <select id="filter-penalties-subject" class="form-select shadow-sm dynamic-opts" data-list="subjects" data-default="All Subjects">
+                                <select id="filter-penalties-subject" class="form-select shadow-sm dynamic-opts" data-list="subjects">
                                     <option value="">All Subjects</option>
                                 </select>
                             </div>
@@ -469,6 +499,7 @@
             </section>
 
             <section id="page-collections" class="page-section">
+                
                 <ul class="nav nav-pills mb-4 gap-2" id="collectionTabs" role="tablist">
                     <li class="nav-item" role="presentation">
                         <button class="nav-link custom-tab active" data-bs-toggle="tab" data-bs-target="#col-records" type="button" role="tab">Detailed Records</button>
@@ -479,6 +510,7 @@
                 </ul>
 
                 <div class="tab-content" id="collectionTabsContent">
+                    
                     <div class="tab-pane fade show active" id="col-records" role="tabpanel">
                         <div class="card border-0 shadow-sm">
                             <div class="card-header d-flex justify-content-between align-items-center py-3 bg-transparent">
@@ -539,9 +571,13 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="tab-pane fade" id="col-summary" role="tabpanel">
-                        <div id="collections-summary-container"></div>
+                        <div id="collections-summary-container">
+                            <!-- Populated by JS -->
+                        </div>
                     </div>
+
                 </div>
             </section>
 
@@ -610,6 +646,7 @@
                         <div class="card border-0 shadow-sm">
                             <div class="card-body p-4">
                                 <h5 class="mb-3 fw-bold">Generate Report</h5>
+                                
                                 <div class="d-flex flex-column flex-md-row gap-3">
                                     <div class="d-flex flex-wrap align-items-center gap-2">
                                         <select id="report-type" class="form-select w-auto shadow-sm">
@@ -622,19 +659,23 @@
                                             <option value="expense_report">Expense Report</option>
                                         </select>
                                         <select id="report-student-select" class="form-select w-auto d-none shadow-sm"></select>
+                                        
                                         <button class="btn btn-primary shadow-sm" onclick="generateReport()">Generate UI</button>
                                     </div>
+                                    
                                     <div class="d-flex flex-wrap align-items-center gap-2 ms-md-auto">
                                         <button class="btn btn-danger shadow-sm" onclick="exportPDF()"><i class="bi bi-file-earmark-pdf me-1"></i> Export PDF</button>
                                         <button class="btn btn-light border shadow-sm text-dark" onclick="window.print()"><i class="bi bi-printer me-1"></i> Print</button>
                                         <button class="btn btn-success shadow-sm" onclick="exportCSV()"><i class="bi bi-filetype-csv me-1"></i> CSV</button>
                                     </div>
                                 </div>
+
                             </div>
                         </div>
                     </div>
                     <div class="col-12">
                         <div class="card border-0 shadow-sm" style="overflow-x: auto;">
+                            <!-- Removed padding to ensure PDF capture bounds are perfect -->
                             <div class="card-body p-2 p-md-5" id="report-container">
                                 <div class="text-center text-muted py-5">
                                     <i class="bi bi-file-earmark-bar-graph display-1 opacity-25 mb-3"></i>
@@ -745,7 +786,8 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body px-4">
-                        <input type="hidden" id="penalty-id">
+                        <!-- We use this hidden input to group multiple penalty rows together -->
+                        <input type="hidden" id="penalty-batch-id">
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">
                                 <label class="form-label text-muted small fw-bold">Date</label>
@@ -814,6 +856,7 @@
         </div>
     </div>
 
+    <!-- Collection Modal -->
     <div class="modal fade" id="collectionModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
@@ -839,6 +882,7 @@
                             <select class="form-select dynamic-opts" id="collection-purpose" data-list="collectionPurposes" required></select>
                         </div>
                         
+                        <!-- Dynamic Scrubs Fields -->
                         <div id="scrubs-fields" class="mb-3 p-3 bg-primary bg-opacity-10 rounded-3 border border-primary border-opacity-25 d-none">
                             <h6 class="text-primary fw-bold mb-3"><i class="bi bi-scissors me-2"></i>Scrubs Order Details</h6>
                             <div class="row g-2 mb-2">
@@ -1201,15 +1245,18 @@
             } catch(e) { console.error(e); window.showToast('Error creating bulk records', 'danger'); return false; }
         }
 
-        window.saveBulkPenalties = async function(penaltiesData) {
+        // Add method to handle batch saving/updating and deleting removed items from the batch UI
+        window.saveBulkPenalties = async function(penaltiesData, deletedIds = []) {
             try {
                 const batch = writeBatch(db);
                 penaltiesData.forEach(p => {
-                    const ref = window.docRef('penalties', p.id);
-                    batch.set(ref, p);
+                    batch.set(window.docRef('penalties', p.id), p);
+                });
+                deletedIds.forEach(id => {
+                    batch.delete(window.docRef('penalties', id));
                 });
                 await batch.commit();
-                window.showToast(`Successfully recorded ${penaltiesData.length} penalty item(s)!`);
+                window.showToast(`Successfully saved penalty items!`);
                 return true;
             } catch(e) { console.error(e); window.showToast('Error saving bulk penalties', 'danger'); return false; }
         }
@@ -1348,6 +1395,7 @@
             }
         }
 
+        // Responsive row dynamic builder with Batch logic
         window.addPenaltyRow = function(data = null) {
             const container = getEl('penalty-rows-container');
             const row = document.createElement('div');
@@ -1360,6 +1408,7 @@
             const examOpts = `<option value="">Select...</option>` + examTypes.map(e => `<option value="${e}" ${data && data.examType === e ? 'selected' : ''}>${e}</option>`).join('');
             
             row.innerHTML = `
+                <input type="hidden" class="row-id" value="${data ? data.id : ''}">
                 <div class="col-6 col-lg-3">
                     <label class="form-label text-muted small fw-bold mb-1 text-nowrap" style="font-size: 0.75rem;">Subject</label>
                     <select class="form-select form-select-sm row-subject" required>${subjOpts}</select>
@@ -1430,20 +1479,37 @@
                     getEl('student-id').value = item.id; getEl('student-name').value = item.name;
                 } else if (modalId === 'penaltyModal') {
                     getEl('penalty-rate-hint').innerText = `Rate: ₱${window.appData.settings.penaltyAmount} / Question`;
-                    getEl('penalty-id').value = item.id; 
+                    getEl('penalty-batch-id').value = item.batchId || generateId(); 
                     getEl('penalty-date').value = item.date;
                     getEl('penalty-student').value = item.studentId; 
                     
                     getEl('penalty-rows-container').innerHTML = '';
-                    window.addPenaltyRow(item);
-                    getEl('btn-add-penalty-row').classList.add('d-none'); // Hide add button in edit mode
-                    getEl('penalty-rows-container').querySelector('.btn-remove-row').classList.add('d-none'); // Hide trash in edit mode
                     
-                    getEl('penalty-total-amount').value = item.penaltyAmount; 
-                    getEl('penalty-total-paid').value = item.amountPaid;
+                    // Batch Editing Logic: Pull up all associated records
+                    let batchItems = [];
+                    if (item.batchId) {
+                        batchItems = window.appData.penalties.filter(p => p.batchId === item.batchId);
+                    } else {
+                        batchItems = [item];
+                    }
+
+                    let totalAmt = 0;
+                    let totalPd = 0;
+                    
+                    batchItems.forEach(bItem => {
+                        window.addPenaltyRow(bItem);
+                        totalAmt += Number(bItem.penaltyAmount) || 0;
+                        totalPd += Number(bItem.amountPaid) || 0;
+                    });
+                    
+                    getEl('btn-add-penalty-row').classList.remove('d-none'); 
+                    
+                    getEl('penalty-total-amount').value = totalAmt; 
+                    getEl('penalty-total-paid').value = totalPd;
                     getEl('penalty-mode').value = item.paymentMode || 'N/A'; 
                     getEl('penalty-receipt').value = item.receiptLink || '';
-                    getEl('penalty-remarks').value = item.remarks;
+                    getEl('penalty-remarks').value = item.remarks || '';
+
                 } else if (modalId === 'collectionModal') {
                     getEl('collection-id').value = item.id; getEl('collection-date').value = item.date;
                     getEl('collection-student').value = item.studentId; getEl('collection-purpose').value = item.purpose;
@@ -1469,7 +1535,7 @@
                     getEl('expense-payer').value = item.paidBy; getEl('expense-receipt').value = item.receiptLink || item.receipt || '';
                 }
             } else {
-                ['student-id', 'penalty-id', 'collection-id', 'income-id', 'expense-id'].forEach(id => { if(getEl(id)) getEl(id).value = ''; });
+                ['student-id', 'penalty-batch-id', 'collection-id', 'income-id', 'expense-id'].forEach(id => { if(getEl(id)) getEl(id).value = ''; });
                 
                 if (modalId === 'penaltyModal') {
                     getEl('penalty-rate-hint').innerText = `Rate: ₱${window.appData.settings.penaltyAmount} / Question`;
@@ -1490,18 +1556,19 @@
         }
 
         window.populateSelects = function() {
-            const studentOpts = window.appData.students.sort((a,b)=>a.name.localeCompare(b.name)).map(s => `<option value="${s.id}">${s.name}</option>`).join('');
-            if(getEl('penalty-student')) getEl('penalty-student').innerHTML = `<option value="">Select Student...</option>` + studentOpts;
-            if(getEl('collection-student')) getEl('collection-student').innerHTML = `<option value="">Select Student...</option>` + studentOpts;
-            if(getEl('report-student-select')) getEl('report-student-select').innerHTML = `<option value="">Select Student...</option>` + studentOpts;
+            const studentOpts = `<option value="">Select Student...</option>` + window.appData.students.sort((a,b)=>a.name.localeCompare(b.name)).map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+            if(getEl('penalty-student')) getEl('penalty-student').innerHTML = studentOpts;
+            if(getEl('collection-student')) getEl('collection-student').innerHTML = studentOpts;
+            if(getEl('report-student-select')) getEl('report-student-select').innerHTML = studentOpts;
+            
+            // Re-populate filters only if they exist on the DOM
             if(getEl('filter-penalties-student')) getEl('filter-penalties-student').innerHTML = `<option value="">All Students</option>` + studentOpts;
 
             document.querySelectorAll('.dynamic-opts').forEach(select => {
                 const listName = select.getAttribute('data-list');
-                const defaultText = select.getAttribute('data-default') || 'Select...';
                 const list = window.appData.settings[listName] || [];
                 const currentVal = select.value;
-                select.innerHTML = `<option value="">${defaultText}</option>` + list.map(i => `<option value="${i}">${i}</option>`).join('');
+                select.innerHTML = `<option value="">Select...</option>` + list.map(i => `<option value="${i}">${i}</option>`).join('');
                 if(currentVal) select.value = currentVal;
             });
         }
@@ -1706,9 +1773,10 @@
 
         function renderPenalties() {
             const q = getEl('search-penalties').value.toLowerCase();
-            const sFilter = getEl('filter-penalties-status').value;
-            const studentFilter = getEl('filter-penalties-student').value;
-            const subjectFilter = getEl('filter-penalties-subject').value;
+            const sFilter = getEl('filter-penalties-status') ? getEl('filter-penalties-status').value : '';
+            const stuFilter = getEl('filter-penalties-student') ? getEl('filter-penalties-student').value : '';
+            const subFilter = getEl('filter-penalties-subject') ? getEl('filter-penalties-subject').value : '';
+            
             const tbody = getEl('table-penalties').querySelector('tbody');
             tbody.innerHTML = '';
             
@@ -1717,11 +1785,11 @@
                 const stat = getStatus(p.penaltyAmount, p.amountPaid);
                 return {...p, sName, stat};
             }).filter(p => {
-                const matchesSearch = p.sName.toLowerCase().includes(q) || p.subject.toLowerCase().includes(q);
-                const matchesStatus = sFilter === '' || p.stat.text === sFilter;
-                const matchesStudent = studentFilter === '' || p.studentId === studentFilter;
-                const matchesSubject = subjectFilter === '' || p.subject === subjectFilter;
-                return matchesSearch && matchesStatus && matchesStudent && matchesSubject;
+                const searchMatch = p.sName.toLowerCase().includes(q) || p.subject.toLowerCase().includes(q);
+                const statusMatch = sFilter === '' || p.stat.text === sFilter;
+                const studentMatch = stuFilter === '' || p.studentId === stuFilter;
+                const subjectMatch = subFilter === '' || p.subject === subFilter;
+                return searchMatch && statusMatch && studentMatch && subjectMatch;
             });
             
             filtered.sort((a,b) => new Date(b.date) - new Date(a.date)).forEach(p => {
@@ -1961,7 +2029,9 @@
                 </div>`;
                 
                 html += `<h6 class="fw-bold mb-2">Penalty Breakdown</h6><table class="table table-sm table-bordered"><thead class="table-light"><tr class="small text-muted text-uppercase"><th>Date</th><th>Subject</th><th class="text-end">Amount</th><th class="text-end">Paid</th><th class="text-end">Bal</th></tr></thead><tbody>`;
+                
                 let penData = window.appData.penalties.filter(p=>p.studentId === sId);
+                penData.sort((a,b) => new Date(b.date) - new Date(a.date));
                 if(penData.length) {
                     penData.forEach(p => { 
                         let subjStr = p.subject + ` (${p.examType}` + (p.examNo ? ` #${p.examNo}` : ``) + `)`;
@@ -1972,6 +2042,7 @@
 
                 html += `<h6 class="fw-bold mt-4 mb-2">Collections Breakdown</h6><table class="table table-sm table-bordered"><thead class="table-light"><tr class="small text-muted text-uppercase"><th>Date</th><th>Purpose</th><th class="text-end">Due</th><th class="text-end">Paid</th><th class="text-end">Bal</th></tr></thead><tbody>`;
                 let colData = window.appData.collections.filter(c=>c.studentId === sId);
+                colData.sort((a,b) => new Date(b.date) - new Date(a.date));
                 if(colData.length) {
                     colData.forEach(c => { 
                         let detail = c.purpose;
@@ -2001,17 +2072,21 @@
                 let title = type.replace('_',' ').toUpperCase();
                 
                 if(type==='penalty_report') { 
-                    headers = ['Date','Student','Subject/Exam','Amount','Paid','Balance']; 
-                    data = window.appData.penalties.map(p=>[formatDate(p.date), window.appData.students.find(s=>s.id===p.studentId)?.name, p.subject + ` (${p.examType}` + (p.examNo ? ` #${p.examNo}` : ``) + `)`, formatMoney(p.penaltyAmount), formatMoney(p.amountPaid), formatMoney(p.penaltyAmount-p.amountPaid)]); 
+                    headers = ['Date','Student','Subject/Exam','Amount','Paid','Balance'];
+                    let sortedPens = [...window.appData.penalties].sort((a,b) => new Date(b.date) - new Date(a.date));
+                    data = sortedPens.map(p=>[formatDate(p.date), window.appData.students.find(s=>s.id===p.studentId)?.name, p.subject + ` (${p.examType}` + (p.examNo ? ` #${p.examNo}` : ``) + `)`, formatMoney(p.penaltyAmount), formatMoney(p.amountPaid), formatMoney(p.penaltyAmount-p.amountPaid)]); 
                 } else if(type==='collection_report') { 
                     headers = ['Date','Student','Detail','Scrubs Info','Amount','Paid','Balance']; 
-                    data = window.appData.collections.map(c=>[formatDate(c.date), window.appData.students.find(s=>s.id===c.studentId)?.name, c.purpose, c.purpose.toLowerCase().includes('scrub')?`Q:${c.scrubsQty||1} T:${c.scrubsTopSize} P:${c.scrubsPantsSize} N:${c.scrubsName||'-'}`:'-', formatMoney(c.amountDue), formatMoney(c.amountPaid), formatMoney(c.amountDue-c.amountPaid)]); 
+                    let sortedCols = [...window.appData.collections].sort((a,b) => new Date(b.date) - new Date(a.date));
+                    data = sortedCols.map(c=>[formatDate(c.date), window.appData.students.find(s=>s.id===c.studentId)?.name, c.purpose, c.purpose.toLowerCase().includes('scrub')?`Q:${c.scrubsQty||1} T:${c.scrubsTopSize} P:${c.scrubsPantsSize} N:${c.scrubsName||'-'}`:'-', formatMoney(c.amountDue), formatMoney(c.amountPaid), formatMoney(c.amountDue-c.amountPaid)]); 
                 } else if(type==='income_report') { 
                     headers = ['Date','Source','Description','Amount','Received By']; 
-                    data = window.appData.income.map(i=>[formatDate(i.date), i.source, i.desc, formatMoney(i.amount), i.receivedBy || '-']); 
+                    let sortedIncs = [...window.appData.income].sort((a,b) => new Date(b.date) - new Date(a.date));
+                    data = sortedIncs.map(i=>[formatDate(i.date), i.source, i.desc, formatMoney(i.amount), i.receivedBy || '-']); 
                 } else if(type==='expense_report') { 
                     headers = ['Date','Category','Description','Amount','Paid By']; 
-                    data = window.appData.expenses.map(e=>[formatDate(e.date), e.category, e.desc, formatMoney(e.amount), e.paidBy || '-']); 
+                    let sortedExps = [...window.appData.expenses].sort((a,b) => new Date(b.date) - new Date(a.date));
+                    data = sortedExps.map(e=>[formatDate(e.date), e.category, e.desc, formatMoney(e.amount), e.paidBy || '-']); 
                 }
                 
                 html += `<h5 class="fw-bold border-bottom pb-2 mb-3">${title}</h5>
@@ -2029,22 +2104,30 @@
             const element = document.getElementById('report-container');
             const type = getEl('report-type').value;
             
+            // If the default "Ready to Generate" message is showing, warn the user.
             if(element.innerHTML.includes('Ready to generate')) {
                 return window.showToast('Please Generate the UI report first before exporting to PDF.', 'warning');
             }
 
+            // Using precise PDF layout and rendering configurations to prevent cutoffs
             const opt = {
-                margin:       0.4,
+                margin:       [0.4, 0.4, 0.4, 0.4], 
                 filename:     `Med2028_${type}_export.pdf`,
                 image:        { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { scale: 2, useCORS: true },
-                jsPDF:        { unit: 'in', format: 'letter', orientation: 'landscape' }
+                html2canvas:  { scale: 2, useCORS: true, windowWidth: 1200 }, 
+                jsPDF:        { unit: 'in', format: 'letter', orientation: 'landscape' },
+                pagebreak:    { mode: ['css', 'legacy'] }
             };
+
+            // Force robust table rendering in UI temporarily to capture a perfect image
+            element.classList.add('pdf-export-mode');
 
             window.showToast('Generating PDF, please wait...', 'info');
             html2pdf().set(opt).from(element).save().then(() => {
+                element.classList.remove('pdf-export-mode');
                 window.showToast('PDF Exported Successfully!', 'success');
             }).catch(err => {
+                element.classList.remove('pdf-export-mode');
                 console.error("PDF Export Error:", err);
                 window.showToast('Error exporting PDF', 'danger');
             });
@@ -2074,7 +2157,8 @@
                 let data = [];
                 if(type==='penalty_report') {
                     csv += "Date,Student,Subject,Penalty,Paid,Balance\n";
-                    data = window.appData.penalties.map(p=>[
+                    let sortedPens = [...window.appData.penalties].sort((a,b) => new Date(b.date) - new Date(a.date));
+                    data = sortedPens.map(p=>[
                         p.date, 
                         `"${window.appData.students.find(s=>s.id===p.studentId)?.name}"`, 
                         `"${p.subject} (${p.examType}${p.examNo ? ' #' + p.examNo : ''})"`, 
@@ -2082,13 +2166,16 @@
                     ]);
                 } else if(type==='collection_report') {
                     csv += "Date,Student,Purpose,Scrubs Info,Due,Paid,Balance\n";
-                    data = window.appData.collections.map(c=>[c.date, `"${window.appData.students.find(s=>s.id===c.studentId)?.name}"`, c.purpose, c.purpose.toLowerCase().includes('scrub')?`"Q:${c.scrubsQty||1} T:${c.scrubsTopSize} P:${c.scrubsPantsSize} N:${c.scrubsName||'-'}"`:'"-"', c.amountDue, c.amountPaid, c.amountDue-c.amountPaid]);
+                    let sortedCols = [...window.appData.collections].sort((a,b) => new Date(b.date) - new Date(a.date));
+                    data = sortedCols.map(c=>[c.date, `"${window.appData.students.find(s=>s.id===c.studentId)?.name}"`, c.purpose, c.purpose.toLowerCase().includes('scrub')?`"Q:${c.scrubsQty||1} T:${c.scrubsTopSize} P:${c.scrubsPantsSize} N:${c.scrubsName||'-'}"`:'"-"', c.amountDue, c.amountPaid, c.amountDue-c.amountPaid]);
                 } else if(type==='income_report') {
                     csv += "Date,Source,Description,Amount,Received By\n";
-                    data = window.appData.income.map(i=>[i.date, `"${i.source}"`, `"${i.desc}"`, i.amount, `"${i.receivedBy || '-'}"`]);
+                    let sortedIncs = [...window.appData.income].sort((a,b) => new Date(b.date) - new Date(a.date));
+                    data = sortedIncs.map(i=>[i.date, `"${i.source}"`, `"${i.desc}"`, i.amount, `"${i.receivedBy || '-'}"`]);
                 } else if(type==='expense_report') {
                     csv += "Date,Category,Description,Amount,Paid By\n";
-                    data = window.appData.expenses.map(e=>[e.date, e.category, `"${e.desc}"`, e.amount, `"${e.paidBy || '-'}"`]);
+                    let sortedExps = [...window.appData.expenses].sort((a,b) => new Date(b.date) - new Date(a.date));
+                    data = sortedExps.map(e=>[e.date, e.category, `"${e.desc}"`, e.amount, `"${e.paidBy || '-'}"`]);
                 }
                 data.forEach(row => { csv += row.join(",") + "\n"; });
             }
@@ -2129,19 +2216,22 @@
             getEl('sidebarToggle').addEventListener('click', () => { getEl('sidebar').classList.add('show'); getEl('sidebarOverlay').classList.add('show'); });
             getEl('sidebarOverlay').addEventListener('click', () => { getEl('sidebar').classList.remove('show'); getEl('sidebarOverlay').classList.remove('show'); });
 
-            getEl('search-students').addEventListener('input', renderStudents);
-            getEl('search-penalties').addEventListener('input', renderPenalties);
-            getEl('filter-penalties-status').addEventListener('change', renderPenalties);
-            getEl('filter-penalties-student').addEventListener('change', renderPenalties);
-            getEl('filter-penalties-subject').addEventListener('change', renderPenalties);
-            getEl('search-collections').addEventListener('input', renderCollections);
-            getEl('filter-collections-purpose').addEventListener('change', renderCollections);
-            getEl('filter-collections-status').addEventListener('change', renderCollections);
-            getEl('sort-collections').addEventListener('change', renderCollections);
+            // Ensure our newly added filter inputs have event listeners attached correctly
+            if(getEl('search-students')) getEl('search-students').addEventListener('input', renderStudents);
             
-            getEl('btn-add-penalty-row').addEventListener('click', () => { window.addPenaltyRow(); });
+            if(getEl('search-penalties')) getEl('search-penalties').addEventListener('input', renderPenalties);
+            if(getEl('filter-penalties-status')) getEl('filter-penalties-status').addEventListener('change', renderPenalties);
+            if(getEl('filter-penalties-student')) getEl('filter-penalties-student').addEventListener('change', renderPenalties);
+            if(getEl('filter-penalties-subject')) getEl('filter-penalties-subject').addEventListener('change', renderPenalties);
+            
+            if(getEl('search-collections')) getEl('search-collections').addEventListener('input', renderCollections);
+            if(getEl('filter-collections-purpose')) getEl('filter-collections-purpose').addEventListener('change', renderCollections);
+            if(getEl('filter-collections-status')) getEl('filter-collections-status').addEventListener('change', renderCollections);
+            if(getEl('sort-collections')) getEl('sort-collections').addEventListener('change', renderCollections);
+            
+            if(getEl('btn-add-penalty-row')) getEl('btn-add-penalty-row').addEventListener('click', () => { window.addPenaltyRow(); });
 
-            getEl('collection-purpose').addEventListener('change', function() {
+            if(getEl('collection-purpose')) getEl('collection-purpose').addEventListener('change', function() {
                 if(this.value.toLowerCase().includes('scrub')) getEl('scrubs-fields').classList.remove('d-none');
                 else getEl('scrubs-fields').classList.add('d-none');
             });
@@ -2158,7 +2248,6 @@
                 }
             };
 
-            // Setup generic mapped handlers (Penalty handled via custom multiple row script below)
             modalFormHandler('form-student', 'studentModal', 'students', (id) => ({ id, name: getEl('student-name').value }));
             modalFormHandler('form-collection', 'collectionModal', 'collections', (id) => {
                 const data = {
@@ -2188,13 +2277,15 @@
                 receiptLink: getEl('expense-receipt').value, receipt: getEl('expense-receipt').value
             }));
 
-            // Custom Submission Handler for Multiple Row Penalties
+            // Custom Submission Handler for Multiple Row Penalties (Batch Save/Update/Delete)
             const formPenalty = getEl('form-penalty');
             if(formPenalty) {
                 formPenalty.addEventListener('submit', async function(e) {
                     e.preventDefault();
                     
-                    const id = getEl('penalty-id').value;
+                    let batchId = getEl('penalty-batch-id').value;
+                    if(!batchId) batchId = generateId(); // Ensure new submissions have a batch ID
+                    
                     const date = getEl('penalty-date').value;
                     const studentId = getEl('penalty-student').value;
                     const paymentMode = getEl('penalty-mode').value;
@@ -2202,48 +2293,40 @@
                     const remarks = getEl('penalty-remarks').value;
                     let totalPaid = parseFloat(getEl('penalty-total-paid').value) || 0;
                     
-                    if (id) {
-                        // EDIT MODE (updates a single pre-existing penalty)
-                        const row = document.querySelector('.penalty-entry-row');
-                        const data = {
-                            id, date, studentId, 
+                    const rows = document.querySelectorAll('.penalty-entry-row');
+                    const currentIds = [];
+                    const penaltiesData = [];
+                    let remainingPaid = totalPaid;
+                    
+                    rows.forEach(row => {
+                        const rowIdInput = row.querySelector('.row-id').value;
+                        const id = rowIdInput || generateId();
+                        currentIds.push(id);
+                        
+                        const penaltyAmount = parseFloat(row.querySelector('.row-amt').value) || 0;
+                        let amountPaidForThisRow = 0;
+                        
+                        if (remainingPaid > 0) {
+                            amountPaidForThisRow = Math.min(penaltyAmount, remainingPaid);
+                            remainingPaid -= amountPaidForThisRow;
+                        }
+                        
+                        penaltiesData.push({
+                            id, batchId, date, studentId, 
                             subject: row.querySelector('.row-subject').value,
                             examType: row.querySelector('.row-exam').value,
-                            examNo: row.querySelector('.row-exam-no').value, // Saved Exam No.
-                            qsMissed: parseInt(row.querySelector('.row-qs').value),
-                            penaltyAmount: parseFloat(row.querySelector('.row-amt').value),
-                            amountPaid: totalPaid, paymentMode, receiptLink, remarks
-                        };
-                        await window.saveDataDoc('penalties', id, data);
-                        bootstrap.Modal.getInstance(getEl('penaltyModal')).hide();
-                    } else {
-                        // ADD MODE (distribute total payment accurately across newly generated rows)
-                        const rows = document.querySelectorAll('.penalty-entry-row');
-                        const penaltiesData = [];
-                        let remainingPaid = totalPaid;
-                        
-                        rows.forEach(row => {
-                            const penaltyAmount = parseFloat(row.querySelector('.row-amt').value);
-                            let amountPaidForThisRow = 0;
-                            
-                            if (remainingPaid > 0) {
-                                amountPaidForThisRow = Math.min(penaltyAmount, remainingPaid);
-                                remainingPaid -= amountPaidForThisRow;
-                            }
-                            
-                            penaltiesData.push({
-                                id: generateId(), date, studentId, 
-                                subject: row.querySelector('.row-subject').value,
-                                examType: row.querySelector('.row-exam').value,
-                                examNo: row.querySelector('.row-exam-no').value, // Saved Exam No.
-                                qsMissed: parseInt(row.querySelector('.row-qs').value),
-                                penaltyAmount, amountPaid: amountPaidForThisRow, paymentMode, receiptLink, remarks
-                            });
+                            examNo: row.querySelector('.row-exam-no').value,
+                            qsMissed: parseInt(row.querySelector('.row-qs').value) || 0,
+                            penaltyAmount, amountPaid: amountPaidForThisRow, paymentMode, receiptLink, remarks
                         });
-                        
-                        const success = await window.saveBulkPenalties(penaltiesData);
-                        if(success) bootstrap.Modal.getInstance(getEl('penaltyModal')).hide();
-                    }
+                    });
+                    
+                    // Identify items in the batch that were deleted during editing
+                    const existingIds = window.appData.penalties.filter(p => p.batchId === batchId).map(p => p.id);
+                    const deletedIds = existingIds.filter(id => !currentIds.includes(id));
+                    
+                    const success = await window.saveBulkPenalties(penaltiesData, deletedIds);
+                    if(success) bootstrap.Modal.getInstance(getEl('penaltyModal')).hide();
                 });
             }
 
@@ -2266,23 +2349,27 @@
                 });
             }
 
-            getEl('form-settings-general').addEventListener('submit', function(e) {
-                e.preventDefault();
-                window.saveDataDoc('config', 'settings', { ...window.appData.settings,
-                    acadYear: getEl('set-acad-year').value, semester: getEl('set-semester').value,
-                    penaltyAmount: parseFloat(getEl('set-penalty-amount').value)
+            if (getEl('form-settings-general')) {
+                getEl('form-settings-general').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    window.saveDataDoc('config', 'settings', { ...window.appData.settings,
+                        acadYear: getEl('set-acad-year').value, semester: getEl('set-semester').value,
+                        penaltyAmount: parseFloat(getEl('set-penalty-amount').value)
+                    });
                 });
-            });
+            }
 
-            getEl('form-settings-lists').addEventListener('submit', function(e) {
-                e.preventDefault();
-                window.saveDataDoc('config', 'settings', { ...window.appData.settings,
-                    subjects: getEl('set-subjects').value.split(',').map(s=>s.trim()).filter(s=>s),
-                    collectionPurposes: getEl('set-col-purposes').value.split(',').map(s=>s.trim()).filter(s=>s),
-                    examTypes: getEl('set-exam-types').value.split(',').map(s=>s.trim()).filter(s=>s),
-                    expenseCategories: getEl('set-exp-cat').value.split(',').map(s=>s.trim()).filter(s=>s)
+            if (getEl('form-settings-lists')) {
+                getEl('form-settings-lists').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    window.saveDataDoc('config', 'settings', { ...window.appData.settings,
+                        subjects: getEl('set-subjects').value.split(',').map(s=>s.trim()).filter(s=>s),
+                        collectionPurposes: getEl('set-col-purposes').value.split(',').map(s=>s.trim()).filter(s=>s),
+                        examTypes: getEl('set-exam-types').value.split(',').map(s=>s.trim()).filter(s=>s),
+                        expenseCategories: getEl('set-exp-cat').value.split(',').map(s=>s.trim()).filter(s=>s)
+                    });
                 });
-            });
+            }
         });
     </script>
 </body>
