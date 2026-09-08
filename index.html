@@ -419,11 +419,22 @@
                     </div>
                     <div class="card-body">
                         <div class="row mb-4 g-3">
-                            <div class="col-md-4">
+                            <div class="col-md-3">
                                 <div class="input-group shadow-sm rounded-3">
                                     <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
-                                    <input type="text" id="search-penalties" class="form-control border-start-0" placeholder="Search subject or student...">
+                                    <input type="text" id="search-penalties" class="form-control border-start-0" placeholder="Search...">
                                 </div>
+                            </div>
+                            <div class="col-md-3">
+                                <select id="filter-penalties-student" class="form-select shadow-sm">
+                                    <option value="">All Students</option>
+                                    <!-- Dynamic options populated in JS -->
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select id="filter-penalties-subject" class="form-select shadow-sm dynamic-opts" data-list="subjects" data-default="All Subjects">
+                                    <option value="">All Subjects</option>
+                                </select>
                             </div>
                             <div class="col-md-3">
                                 <select id="filter-penalties-status" class="form-select shadow-sm">
@@ -1479,16 +1490,18 @@
         }
 
         window.populateSelects = function() {
-            const studentOpts = `<option value="">Select Student...</option>` + window.appData.students.sort((a,b)=>a.name.localeCompare(b.name)).map(s => `<option value="${s.id}">${s.name}</option>`).join('');
-            if(getEl('penalty-student')) getEl('penalty-student').innerHTML = studentOpts;
-            if(getEl('collection-student')) getEl('collection-student').innerHTML = studentOpts;
-            if(getEl('report-student-select')) getEl('report-student-select').innerHTML = studentOpts;
+            const studentOpts = window.appData.students.sort((a,b)=>a.name.localeCompare(b.name)).map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+            if(getEl('penalty-student')) getEl('penalty-student').innerHTML = `<option value="">Select Student...</option>` + studentOpts;
+            if(getEl('collection-student')) getEl('collection-student').innerHTML = `<option value="">Select Student...</option>` + studentOpts;
+            if(getEl('report-student-select')) getEl('report-student-select').innerHTML = `<option value="">Select Student...</option>` + studentOpts;
+            if(getEl('filter-penalties-student')) getEl('filter-penalties-student').innerHTML = `<option value="">All Students</option>` + studentOpts;
 
             document.querySelectorAll('.dynamic-opts').forEach(select => {
                 const listName = select.getAttribute('data-list');
+                const defaultText = select.getAttribute('data-default') || 'Select...';
                 const list = window.appData.settings[listName] || [];
                 const currentVal = select.value;
-                select.innerHTML = `<option value="">Select...</option>` + list.map(i => `<option value="${i}">${i}</option>`).join('');
+                select.innerHTML = `<option value="">${defaultText}</option>` + list.map(i => `<option value="${i}">${i}</option>`).join('');
                 if(currentVal) select.value = currentVal;
             });
         }
@@ -1694,6 +1707,8 @@
         function renderPenalties() {
             const q = getEl('search-penalties').value.toLowerCase();
             const sFilter = getEl('filter-penalties-status').value;
+            const studentFilter = getEl('filter-penalties-student').value;
+            const subjectFilter = getEl('filter-penalties-subject').value;
             const tbody = getEl('table-penalties').querySelector('tbody');
             tbody.innerHTML = '';
             
@@ -1701,7 +1716,13 @@
                 const sName = window.appData.students.find(s=>s.id===p.studentId)?.name || 'Unknown';
                 const stat = getStatus(p.penaltyAmount, p.amountPaid);
                 return {...p, sName, stat};
-            }).filter(p => (p.sName.toLowerCase().includes(q) || p.subject.toLowerCase().includes(q)) && (sFilter === '' || p.stat.text === sFilter));
+            }).filter(p => {
+                const matchesSearch = p.sName.toLowerCase().includes(q) || p.subject.toLowerCase().includes(q);
+                const matchesStatus = sFilter === '' || p.stat.text === sFilter;
+                const matchesStudent = studentFilter === '' || p.studentId === studentFilter;
+                const matchesSubject = subjectFilter === '' || p.subject === subjectFilter;
+                return matchesSearch && matchesStatus && matchesStudent && matchesSubject;
+            });
             
             filtered.sort((a,b) => new Date(b.date) - new Date(a.date)).forEach(p => {
                 tbody.innerHTML += `
@@ -2111,6 +2132,8 @@
             getEl('search-students').addEventListener('input', renderStudents);
             getEl('search-penalties').addEventListener('input', renderPenalties);
             getEl('filter-penalties-status').addEventListener('change', renderPenalties);
+            getEl('filter-penalties-student').addEventListener('change', renderPenalties);
+            getEl('filter-penalties-subject').addEventListener('change', renderPenalties);
             getEl('search-collections').addEventListener('input', renderCollections);
             getEl('filter-collections-purpose').addEventListener('change', renderCollections);
             getEl('filter-collections-status').addEventListener('change', renderCollections);
